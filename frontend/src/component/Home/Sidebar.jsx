@@ -46,7 +46,7 @@ function Sidebar({ user, isOpen, setIsOpen }) {
     // console.log("User logout ");
     
 
-    navigate("/login")
+    navigate("/")
   }
 
   return (
