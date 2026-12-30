@@ -28,6 +28,11 @@ function Signup() {
   const handleSubmit = async(e) => {
     e.preventDefault();
 
+    if (password !== confirmPassword){
+      alert("Password do not match!")
+      return
+    }
+
     const user = {
       username,
       email,
@@ -39,7 +44,8 @@ function Signup() {
       const response = await fetch(`${BASE_URL}/diary/signup/`,{
         method: "POST",
         headers: {
-          "Content-Type" : "application/json"
+          "Content-Type" : "application/json",
+          "Accept" : "application/json"
         },
         body: JSON.stringify(user),
       })
@@ -106,7 +112,7 @@ function Signup() {
               <div className='flex shadow-lg bg-white/70 px-5 py-2 text-pink-900 rounded-lg mt-5'>
                 <FaUser className="mr-3 text-2xl" />
                 <input 
-                  type="text" 
+                  type="email" 
                   name='email'
                   placeholder='Enter Email' 
                   value={email}
@@ -126,6 +132,7 @@ function Signup() {
                   value={password}
                   onChange={(e)=>setPassword(e.target.value)}
                   className='text-xl w-72 ml-2 outline-none' 
+                  autoComplete='new-password'
                   required  
                   />
 
@@ -147,6 +154,7 @@ function Signup() {
                   onChange={(e)=>setConfirmPassword(e.target.value)}
                   placeholder='Enter Confirm Password' 
                   className='text-xl w-72 ml-2 outline-none' 
+                  autoComplete='new-password'
                   required
                   />
 

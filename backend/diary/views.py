@@ -20,7 +20,7 @@ def signup(request):
     confirmPassword = request.data.get("confirmPassword")
 
     if not username or not email or not password or not confirmPassword:
-        return Response({"error": "Username, Email, Password, ConfirmPassword is required"})
+        return Response({"error": "Username, Email, Password, ConfirmPassword is required"}, status=400)
     
     if password != confirmPassword:
         return Response(
