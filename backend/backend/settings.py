@@ -59,6 +59,11 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "https://feelio-diary.onrender.com",
+    "https://feelio-diary.netlify.app",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://feelio-diary.netlify.app",
 ]
 
 REST_FRAMEWORK = {
