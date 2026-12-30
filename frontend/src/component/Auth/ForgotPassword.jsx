@@ -24,6 +24,8 @@ function ForgotPassword() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
 
+  const BASE_URL = "https://feelio-diary.onrender.com";
+
   const handleSubmit = async (e) => {
     e.preventDefault()
 
@@ -33,7 +35,7 @@ function ForgotPassword() {
     }
 
     try{
-      const response = await fetch("http://127.0.0.1:8000/diary/reset_password/",{
+      const response = await fetch(`${BASE_URL}/diary/reset_password/`,{
         method: "POST",
         headers: {
           "Content-Type" : "application/json"

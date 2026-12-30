@@ -39,11 +39,13 @@
     const [memory, setMemory] = useState(0)
     const [isOpen, setIsOpen] = useState(false)
 
+    const BASE_URL = "https://feelio-diary.onrender.com";
+
     useEffect(()=>{
       const fetchProfile = async () => {
         try {
           const token = localStorage.getItem("access")
-          const response = await fetch("http://127.0.0.1:8000/diary/profile/",{
+          const response = await fetch(`${BASE_URL}/diary/profile/`,{
             headers: {
               Authorization : `Bearer ${token}`,
             },
@@ -84,7 +86,7 @@
                 
 
                 const response = await fetch(
-                    "http://127.0.0.1:8000/diary/dashboard/",
+                    `${BASE_URL}/diary/dashboard/`,
                     {
                         method: "GET",
                         headers: {

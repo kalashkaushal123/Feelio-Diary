@@ -24,10 +24,12 @@ function Login() {
     password 
   }
 
+  const BASE_URL = "https://feelio-diary.onrender.com";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const response = await fetch("http://127.0.0.1:8000/diary/login/", {
+    const response = await fetch(`${BASE_URL}/diary/login/`, {
       method: "POST",
       headers: {
         "Content-Type" : "application/json"

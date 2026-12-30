@@ -14,11 +14,13 @@ function DiaryOpt() {
     const [user, setUser] = useState({username: ""})
     const [history, setHistory] = useState([])
 
+    const BASE_URL = "https://feelio-diary.onrender.com";
+
     useEffect(()=>{
       const fetchProfile = async () => {
         try {
           const token = localStorage.getItem("access")
-          const response = await fetch("http://127.0.0.1:8000/diary/profile/",{
+          const response = await fetch(`${BASE_URL}/diary/profile/`,{
             headers: {
               Authorization : `Bearer ${token}`,
             },
@@ -49,7 +51,7 @@ function DiaryOpt() {
         const fetchHistory = async () => {
             try {
                 const token = localStorage.getItem("access")
-                const response = await fetch("http://127.0.0.1:8000/diary/diary_history/",{
+                const response = await fetch(`${BASE_URL}/diary/diary_history/`,{
                     headers: {
                         Authorization : `Bearer ${token}`,
                     }

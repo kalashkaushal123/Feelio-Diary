@@ -14,10 +14,12 @@ function PrevPage() {
     const { id } = useParams();
     const [diary, setDiary] = useState(null);
 
+    const BASE_URL = "https://feelio-diary.onrender.com";
+
     useEffect(() => {
         const fetchDiary = async () => {
             const token = localStorage.getItem("access");
-            const response = await fetch(`http://127.0.0.1:8000/diary/diary/${id}`,{
+            const response = await fetch(`${BASE_URL}/diary/diary/${id}`,{
                 headers : {
                     Authorization : `Bearer ${token}`
                 }

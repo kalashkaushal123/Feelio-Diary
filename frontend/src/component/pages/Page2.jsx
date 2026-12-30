@@ -31,9 +31,11 @@ function Page2() {
         page_type : "page2",
     }
 
+    const BASE_URL = "https://feelio-diary.onrender.com";
+
     const handleSave = async () => {
         try {
-            const response = await fetch("http://127.0.0.1:8000/diary/save_diary/",{
+            const response = await fetch(`${BASE_URL}/diary/save_diary/`,{
                 method: "POST",
                 headers: {
                     "Content-Type" : "application/json"

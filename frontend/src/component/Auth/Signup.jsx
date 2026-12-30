@@ -23,6 +23,8 @@ function Signup() {
 
   const navigate = useNavigate()
 
+  const BASE_URL = "https://feelio-diary.onrender.com";
+
   const handleSubmit = async(e) => {
     e.preventDefault();
 
@@ -34,7 +36,7 @@ function Signup() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/diary/signup/",{
+      const response = await fetch(`${BASE_URL}/diary/signup/`,{
         method: "POST",
         headers: {
           "Content-Type" : "application/json"
